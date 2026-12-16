@@ -1,0 +1,12 @@
+from django.conf import settings
+from django.urls import include, path, re_path
+from django.views.static import serve
+
+from boards.views import spa
+
+urlpatterns = [
+    path("api/", include("boards.urls")),
+    re_path(r"^media/(?P<path>.*)$", serve, {"document_root": settings.MEDIA_ROOT}),
+    re_path(r"^assets/(?P<path>.*)$", serve, {"document_root": settings.BASE_DIR.parent / "dist" / "assets"}),
+    re_path(r"^(?!api/|media/|assets/|ws/).*$", spa),
+]
