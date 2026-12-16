@@ -1,8 +1,10 @@
 import type { ReactNode } from 'react'
 import { Link, NavLink, Navigate, Route, Routes, useNavigate } from 'react-router-dom'
 import { useAuth } from './auth'
+import BoardEditor from './pages/BoardEditor'
 import LoginPage from './pages/LoginPage'
 import MyBoards from './pages/MyBoards'
+import PublicBoard from './pages/PublicBoard'
 import PublicBoards from './pages/PublicBoards'
 import RegisterPage from './pages/RegisterPage'
 
@@ -49,6 +51,8 @@ export default function App() {
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/boards" element={<RequireAuth><MyBoards /></RequireAuth>} />
+          <Route path="/boards/:id" element={<RequireAuth><BoardEditor /></RequireAuth>} />
+          <Route path="/board/:hash" element={<PublicBoard />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
